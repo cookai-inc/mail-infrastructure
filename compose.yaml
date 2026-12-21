@@ -39,6 +39,11 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+        max-file: "5"
     pids_limit: 256
     mem_limit: 1100m
     memswap_limit: 1800m
