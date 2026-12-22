@@ -98,6 +98,10 @@ cookai-inc.com {
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 	@private path /recipe/* /cook/* /shop/* /shopping/* /commerce/* /orders /settings /upload /camera
 	header @private X-Robots-Tag "noindex, nofollow"
+	@unlisted path /i/* /basket /invite
+	header @unlisted X-Robots-Tag "noindex, nofollow"
+	@agent_profile path /.well-known/ucp-agent.json
+	header @agent_profile Cache-Control "public, max-age=3600, no-transform"
 	redir /.well-known/change-password /auth 302
 	redir /privacy /privacy/ permanent
 	redir /terms /terms/ permanent
@@ -115,6 +119,8 @@ cookai-inc.com {
 	rewrite @commerce_connect /commerce/connect/[providerId].html
 	@commerce path_regexp ^/commerce/[^/]+$
 	rewrite @commerce /commerce/[id].html
+	@invitation path_regexp ^/i/[^/]+$
+	rewrite @invitation /i/[code].html
 	@hosting_rules path /_headers /_redirects
 	respond @hosting_rules 404
 	file_server
